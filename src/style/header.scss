@@ -175,7 +175,7 @@ header > .iconBox > .searchbox {
 }
 
 /* 검색 input */
-header > .iconBox > .searchbox > input[type="text"] {
+header > .iconBox > .searchbox > input[type="search"] {
   position: absolute;
   top: 50%;
   right: 0;
@@ -234,7 +234,7 @@ header > .iconBox > .searchbox.active {
   width: 220px;
 }
 
-header > .iconBox > .searchbox.active > input[type="text"] {
+header > .iconBox > .searchbox.active > input[type="search"] {
   width: 220px;
   padding: 0 42px 0 10px;
   opacity: 1;
