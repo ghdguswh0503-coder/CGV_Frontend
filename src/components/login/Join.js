@@ -26,7 +26,7 @@ function Join() {
   }
   const handleSubmit= async (e)=>{
     e.preventDefault()
-    if(!user.password===user.passwordCheck){
+    if(user.password!==user.passwordCheck){
       setError('비밀번호가 일치하지 않습니다')
       return
     }

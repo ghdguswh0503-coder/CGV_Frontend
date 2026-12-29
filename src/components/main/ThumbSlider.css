@@ -1,10 +1,4 @@
-@charset "utf-8";
-
-
-@mixin testbox(){
-  background-color: yellow;
-  border: 3px dotted #fff;
-}
+@charset "UTF-8";
 .gallery {
   background-color: #f2f2f2;
   display: flex;
@@ -21,7 +15,6 @@
   flex: 1;
   min-width: 0;
   height: 100%;
-  
 }
 
 .gallery .thumbSwiper {
@@ -35,9 +28,8 @@
 }
 
 .gallery .swiper-slide {
-  // position: relative;
   display: flex;
-  align-items:end;
+  align-items: end;
   justify-content: left;
   box-sizing: border-box;
 }
@@ -53,8 +45,8 @@
   background-size: cover;
   background-position: center;
   color: #fff;
-  // 
 }
+
 /* narrower screens: keep the details clear of the title list */
 @media (max-width: 1500px) {
   .gallery .mainSwiper .swiper-slide {
@@ -65,7 +57,6 @@
     flex-shrink: 0;
   }
 }
-
 /* black fade on the left and right of the cover */
 .gallery .mainSwiper .swiper-slide::before {
   content: "";
@@ -74,15 +65,15 @@
   background: linear-gradient(to right, #000 0%, #000 8%, rgba(0, 0, 0, 0.88) 25%, rgba(0, 0, 0, 0.35) 50%, rgba(0, 0, 0, 0.88) 75%, #000 92%, #000 100%);
 }
 
-.leftWrap{
+.leftWrap {
   position: relative;
-  // @include testbox();
   display: flex;
   justify-content: flex-end;
   flex-direction: column;
   width: 29%;
 }
-.reserveBtn{
+
+.reserveBtn {
   font-family: inherit;
   display: block;
   box-sizing: border-box;
@@ -98,20 +89,22 @@
   text-align: center;
   cursor: pointer;
   transition: all 0.3s;
-  &:hover{
-    background: #fff;
-    color: var(--main-color);
-  }
 }
+.reserveBtn:hover {
+  background: #fff;
+  color: var(--main-color);
+}
+
 .gallery .mainSwiper .leftWrap img {
   border-radius: 5px;
   position: relative;
   display: block;
   width: 100%;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
-.gallery .movieInfo {  
+.gallery .movieInfo {
   position: relative;
   max-width: 400px;
   line-height: 1.6;
@@ -153,12 +146,10 @@
   .gallery .movieStats {
     gap: 20px;
   }
-
   .gallery .movieStats strong {
     font-size: 22px;
   }
 }
-
 .gallery .movieMeta {
   color: #bbb;
   font-size: 14px;
@@ -190,28 +181,27 @@
   font-style: italic;
   text-align: center;
 }
+
 /* .thumbSwiper{
   position: absolute;
   right: 0;
   }
   .thumbSwiper .swiper-slide {
     height: 100px;
-    
+
     } */
-    /* one before and one after: 90% */
-    .gallery .thumbSwiper .swiper-slide-prev,
-    .gallery .thumbSwiper .swiper-slide-next {
-      width: 90%;
-      opacity: 0.75;
-    }
-    
-    /* selected: full width */
-    .gallery .thumbSwiper .swiper-slide-active {
-      // 
-      width: 100%;
-      opacity: 1;
+/* one before and one after: 90% */
+.gallery .thumbSwiper .swiper-slide-prev,
+.gallery .thumbSwiper .swiper-slide-next {
+  width: 90%;
+  opacity: 0.75;
 }
 
+/* selected: full width */
+.gallery .thumbSwiper .swiper-slide-active {
+  width: 100%;
+  opacity: 1;
+}
 
 /* 태블릿 이하: 포스터 → 정보 → 순위 목록을 세로로 */
 @media (max-width: 1024px) {
@@ -220,42 +210,35 @@
     height: auto;
     background-color: #000;
   }
-
   .gallery .mainSwiper {
     flex: none;
     width: 100%;
-    height: 1064px;
+    height: 960px;
   }
-
   .gallery .mainSwiper .swiper-slide {
     flex-direction: column;
     justify-content: center;
     gap: 24px;
     padding: 24px 5% 258px;
   }
-
   .gallery .leftWrap {
     width: 260px;
   }
-
   .gallery .movieInfo {
     width: 100%;
     max-width: 560px;
     text-align: center;
   }
-
   .gallery .movieStats {
     justify-content: center;
     gap: 40px;
     margin-top: 20px;
   }
-
   .gallery .reserveBtn {
     width: 100%;
     max-width: 400px;
     margin: 28px auto 0;
   }
-
   .gallery .thumbSwiper {
     position: absolute;
     top: auto;
@@ -268,36 +251,37 @@
     height: 174px;
     margin: 0;
   }
-
   .gallery .thumbSwiper .swiper-slide {
     margin-right: auto;
   }
 }
-
 /* 태블릿: 포스터 옆에 설명 + 예매하기, 그 아래에 순위 목록 */
 @media (min-width: 768px) and (max-width: 1024px) {
   .gallery .mainSwiper {
     height: 844px;
   }
-
   .gallery .mainSwiper .swiper-slide {
     flex-direction: row;
     gap: 32px;
   }
-
   .gallery .movieInfo {
     flex: 1;
     min-width: 0;
     max-width: 400px;
     text-align: left;
   }
-
   .gallery .movieStats {
     justify-content: flex-start;
     gap: 28px;
   }
-
   .gallery .reserveBtn {
     margin: 28px 0 0;
   }
 }
+/* 모바일: 슬라이드 위를 밀어도 페이지가 스크롤되게 함 */
+@media screen and (max-width: 767px) {
+  .gallery .mainSwiper,
+  .gallery .thumbSwiper {
+    touch-action: auto;
+  }
+}/*# sourceMappingURL=ThumbSlider.css.map */

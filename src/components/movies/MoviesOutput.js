@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router-dom'
 
 function MoviesOutput({item, onRemove, on}) {
   const navigate = useNavigate()
-    const ageClass = {
-      '전체 관람가' : 'all',
-      '12세 관람가': 'twelve',
-      '15세 관람가': 'fifteen',
-      '19세 관람가': 'nineteen'
+    // 등급별 [CSS 클래스, 표시 글자] (띄어쓰기는 무시하고 비교)
+    const ratings = {
+      '전체관람가': ['all', 'all'],
+      '12세관람가': ['twelve', '12'],
+      '15세관람가': ['fifteen', '15'],
+      '19세관람가': ['nineteen', '19'],
+      '청소년관람불가': ['nineteen', '19']
     }
+    const [ageClass, ageLabel] = ratings[item.movie_rating?.replace(/\s/g, '')] || ['', '']
 
   
   return (
@@ -19,12 +22,7 @@ function MoviesOutput({item, onRemove, on}) {
         </div>
 
         <div className="movieAgeTextWrap">
-          <p className={`moviesAge ${ageClass[item.movie_rating]} `}>
-            {item.movie_rating === '전체 관람가'? 'all': 
-              '12세 관람가'? '12':
-              '15세 관람가'? '15': '19'
-            }
-          </p>
+          <p className={`moviesAge ${ageClass}`}>{ageLabel}</p>
           <p className='moviesTitle'>{item.movie_title}</p>
         </div>
         <div className="movieButtonWrap">
