@@ -94,8 +94,8 @@
   text-align: center;
 }
 .Movies .MoviesUl {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
   width: 1200px;
   margin: 0 auto;
   justify-content: space-between;
