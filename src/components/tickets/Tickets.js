@@ -11,7 +11,7 @@ import {
 import axios from 'axios';
 import './Tickets.css';
 
-const API_URL = 'http://localhost:9070';
+const API_URL = 'https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app';
 
 function Tickets() {
   // DB 데이터
