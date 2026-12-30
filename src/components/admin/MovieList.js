@@ -70,7 +70,7 @@ function MovieList() {
   const deleteData = (no) => {
     if (window.confirm('정말로 삭제하시겠습니까?')) {
       axios
-        .delete(`https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie/${no}`)
+        .delete(`https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app/movie/${no}`)
         .then(() => {
           alert('삭제되었습니다.');
           loadData();
