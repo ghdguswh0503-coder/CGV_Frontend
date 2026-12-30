@@ -1,5 +1,5 @@
 
-import './App.css';
+import './style/App.css';
 import './style/Reset.css';
 import './style/common.css';
 
