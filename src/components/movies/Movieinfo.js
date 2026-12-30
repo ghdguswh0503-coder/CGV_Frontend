@@ -1,7 +1,11 @@
+
 import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import './Movieinfo.css'
+
+// 백엔드 서버 주소
+const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app'
 
 function Movieinfo() {
   // URL에서 영화 번호 가져오기
@@ -18,12 +22,23 @@ function Movieinfo() {
   // 에러 상태
   const [error, setError] = useState('')
 
+  // 포스터 이미지 경로
+  const getPosterUrl = (poster) => {
+    if (!poster) return ''
+
+    // 이미 전체 URL인 경우
+    if (poster.startsWith('http')) return poster
+
+    // 백엔드 이미지 폴더에서 가져오기
+    return `${API_URL}/images/movieposter/${poster}`
+  }
+
   // 영화 정보 가져오기
   useEffect(() => {
     setLoading(true)
     setError('')
 
-    axios.get(`https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie/${no}`)
+    axios.get(`${API_URL}/movie/${no}`)
       .then(res => {
         setMovie(res.data.movie)
         setLoading(false)
@@ -65,29 +80,27 @@ function Movieinfo() {
   return (
     <div className="movieInfoWrap">
 
-      {/* 이전 버튼 */}
-      <button
-        type="button"
-        className="movieInfoBack"
-        onClick={() => navigate(-1)}
-      >
-        ← 이전
-      </button>
-
       {/* 영화 포스터 및 기본 정보 */}
       <div className="movieInfoTop">
 
+        {/* 영화 포스터 */}
         <div className="movieInfoPoster">
           <img
-            src={`${process.env.PUBLIC_URL}/images/movieposter/${movie.movie_poster}`}
+            src={getPosterUrl(movie.movie_poster)}
             alt={movie.movie_title}
+            onError={(e) => {
+              e.target.onerror = null
+              e.target.src = '/images/no-image.png'
+            }}
           />
         </div>
 
+        {/* 영화 정보 */}
         <div className="movieInfoText">
 
           <h2>{movie.movie_title}</h2>
 
+          {/* 영화 상세 정보 */}
           <ul>
             <li>
               <strong>감독</strong>
@@ -130,13 +143,28 @@ function Movieinfo() {
             <p>{movie.movie_synopsis}</p>
           </div>
 
-          {/* 예매 버튼 */}
-          <button
-            type="button"
-            onClick={() => navigate('/tickets')}
-          >
-            예매하기
-          </button>
+          {/* 예매 및 뒤로가기 버튼 */}
+          <div className="movieInfoButtonWrap">
+
+            {/* 뒤로가기 버튼 */}
+            <button
+              type="button"
+              className="movieInfoBack"
+              onClick={() => navigate(-1)}
+            >
+              ← 뒤로가기
+            </button>
+
+            {/* 예매하기 버튼 */}
+            <button
+              type="button"
+              className="movieInfoReserve"
+              onClick={() => navigate('/tickets')}
+            >
+              예매하기
+            </button>
+
+          </div>
 
         </div>
       </div>

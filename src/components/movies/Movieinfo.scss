@@ -1,3 +1,4 @@
+
 .movieInfoWrap {
   width: 100%;
   max-width: 1600px;
@@ -6,18 +7,6 @@
   box-sizing: border-box;
   color: #222;
   background: transparent;
-}
-
-/* 이전 버튼 */
-.movieInfoWrap > .movieInfoBack {
-  margin-bottom: 25px;
-  padding: 10px 20px;
-  background: var(--main-color);
-  border: 1px solid var(--main-color);
-  border-radius: 4px;
-  color: #fff;
-  font-size: 16px;
-  cursor: pointer;
 }
 
 /* 영화 포스터 및 기본 정보 */
@@ -122,23 +111,41 @@
   word-break: keep-all;
 }
 
-/* 예매 버튼 */
-.movieInfoText > button {
-  display: block;
+/* 버튼 영역 */
+.movieInfoButtonWrap {
+  display: flex;
+  align-items: center;
+  gap: 15px;
   margin-top: 30px;
-  padding: 13px 35px;
+}
+
+/* 뒤로가기 버튼 */
+.movieInfoButtonWrap > .movieInfoBack {
+  flex: 0 0 140px;
+  padding: 14px 20px;
   background: var(--main-color);
   border: 1px solid var(--main-color);
   border-radius: 4px;
   color: #fff;
   font-size: 16px;
+  cursor: pointer;
+}
+
+/* 예매하기 버튼 */
+.movieInfoButtonWrap > .movieInfoReserve {
+  flex: 1;
+  padding: 14px 35px;
+  background: var(--main-color);
+  border: 1px solid var(--main-color);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 17px;
   font-weight: 600;
   cursor: pointer;
 }
 
 /* 버튼 호버 효과 제거 */
-.movieInfoWrap > .movieInfoBack:hover,
-.movieInfoText > button:hover {
+.movieInfoButtonWrap > button:hover {
   background: var(--main-color);
   border-color: var(--main-color);
   color: #fff;
@@ -228,8 +235,15 @@
     font-size: 20px;
   }
 
-  .movieInfoText > button {
-    width: 100%;
+  .movieInfoButtonWrap {
+    gap: 10px;
+  }
+
+  .movieInfoButtonWrap > .movieInfoBack {
+    flex-basis: 110px;
+  }
+
+  .movieInfoButtonWrap > .movieInfoReserve {
     padding: 14px;
   }
 }
@@ -264,8 +278,13 @@
     font-size: 14px;
   }
 
-  .movieInfoWrap > .movieInfoBack {
-    padding: 9px 16px;
+  .movieInfoButtonWrap > .movieInfoBack {
+    flex-basis: 100px;
+    padding: 13px 10px;
     font-size: 14px;
+  }
+
+  .movieInfoButtonWrap > .movieInfoReserve {
+    font-size: 16px;
   }
 }

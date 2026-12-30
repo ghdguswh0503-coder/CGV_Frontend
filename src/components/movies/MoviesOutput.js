@@ -1,11 +1,13 @@
 import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
+// 백엔드 서버 주소
+const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app'
+
 function MoviesOutput({ item, onRemove, on }) {
   const navigate = useNavigate()
 
   // 등급별 CSS 클래스 및 표시 글자
-  // 띄어쓰기는 무시하고 비교
   const ratings = {
     '전체관람가': ['all', 'all'],
     '12세관람가': ['twelve', '12'],
@@ -17,6 +19,17 @@ function MoviesOutput({ item, onRemove, on }) {
   const [ageClass, ageLabel] =
     ratings[item.movie_rating?.replace(/\s/g, '')] || ['', '']
 
+  // 포스터 이미지 경로
+  const getPosterUrl = (poster) => {
+    if (!poster) return ''
+
+    // 이미 전체 URL이 저장되어 있는 경우
+    if (poster.startsWith('http')) return poster
+
+    // 백엔드 서버의 이미지 폴더에서 가져오기
+    return `${API_URL}/images/movieposter/${poster}`
+  }
+
   return (
     <>
       <li className='movieBlock'>
@@ -24,8 +37,12 @@ function MoviesOutput({ item, onRemove, on }) {
         {/* 영화 포스터 클릭 시 상세 페이지 이동 */}
         <Link to={`/movie/${item.no}`} className='moviePoster'>
           <img
-            src={`${process.env.PUBLIC_URL}/images/movieposter/${item.movie_poster}`}
+            src={getPosterUrl(item.movie_poster)}
             alt={item.movie_title}
+            onError={(e) => {
+              e.target.onerror = null
+              e.target.src = '/images/no-image.png'
+            }}
           />
         </Link>
 
