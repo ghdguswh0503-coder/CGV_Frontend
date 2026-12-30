@@ -5,7 +5,7 @@ import axios from 'axios'
 import '../../style/movies/Movieinfo.css'
 
 // 백엔드 서버 주소
-const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app'
+const API_URL = 'https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app'
 
 function Movieinfo() {
   // URL에서 영화 번호 가져오기

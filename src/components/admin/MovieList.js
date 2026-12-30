@@ -6,7 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
 
-const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app';
+const API_URL = 'https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app';
 
 function MovieList() {
   const [data, setData] = useState([]);
