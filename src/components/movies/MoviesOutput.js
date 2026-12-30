@@ -2,7 +2,7 @@ import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 // 백엔드 서버 주소
-const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app'
+const API_URL = 'https://port-0-cgv-backend-my71m9bo57ed6834.sel3.cloudtype.app'
 
 function MoviesOutput({ item, onRemove, on }) {
   const navigate = useNavigate()
