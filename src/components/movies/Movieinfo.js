@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import './Movieinfo.css'
+import '../../style/movies/Movieinfo.css'
 
 // 백엔드 서버 주소
 const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app'

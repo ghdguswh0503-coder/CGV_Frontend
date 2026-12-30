@@ -9,7 +9,7 @@ import {
   faMinus
 } from '@fortawesome/free-solid-svg-icons';
 import axios from 'axios';
-import './Tickets.css';
+import '../../style/tickets/Tickets.css';
 
 const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app';
 
@@ -492,7 +492,10 @@ function Tickets() {
       alert('로그인이 필요합니다.');
       return;
     }
-
+    if(!window.confirm('결제하시겠습니까?')){
+      return
+    }
+    alert('결제 완료')
     try {
       await axios.post(`${API_URL}/bookings`, {
         screening_no: selectedScreening.screening_no,

@@ -17,7 +17,7 @@ import {
   faTrash
 } from '@fortawesome/free-solid-svg-icons';
 
-import './TicketInfo.css';
+import '../../style/tickets/TicketInfo.css';
 
 const API_URL = 'https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app';
 
