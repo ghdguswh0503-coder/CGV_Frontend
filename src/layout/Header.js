@@ -1,5 +1,6 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import { SearchContext } from '../context/SearchContext';
 import '../style/Reset.css';
 import '../style/header.css';
 
@@ -111,6 +112,17 @@ export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // 검색어는 결과 화면과 같이 씀
+  const { keyword, setKeyword } = useContext(SearchContext);
+
+  // Enter를 누르거나 검색 버튼을 누르면 결과 화면으로 이동
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (!keyword.trim()) return;
+    setMenuOpen(false);
+    navigate('/search');
+  };
+
   // 검색창 열림 / 닫힘
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -193,6 +205,9 @@ export default function Header() {
     navigate('/');
   };
 
+
+
+  ///==================검색을 할때 useContext를써서 전체영화에 있는 정보를 가져와서 검색 결게에 나오게하기================/// 
   return (
     <>
       <header>
@@ -240,8 +255,14 @@ export default function Header() {
           {/* 검색 영역 */}
           <div className={`searchbox ${searchOpen ? 'active' : ''}`}>
             <input
-              type="text"
+              type="search"
               id="search"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              onKeyDown={(e) => {
+                // 한글 입력 중의 Enter는 무시
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing) handleSearch(e);
+              }}
               placeholder="검색어를 입력하세요."
             />
 
@@ -333,12 +354,14 @@ export default function Header() {
             {/* 모바일 검색 */}
             <form
               className="menuSearch"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSearch}
             >
               <input
                 type="text"
                 placeholder="검색어를 입력하세요."
                 aria-label="검색어"
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
               />
 
               <button type="submit" aria-label="검색">

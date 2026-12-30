@@ -15,7 +15,7 @@ function MainNotice() {
 
   // 공지사항 목록 조회
   useEffect(() => {
-    axios.get('http://localhost:9070/notice')
+    axios.get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice')
       .then((res) => {
         setNoticeList(Array.isArray(res.data) ? res.data : []);
       })

@@ -91,6 +91,7 @@
   width: fit-content;
   min-height: 35px;
   margin: 30px auto;
+  padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;

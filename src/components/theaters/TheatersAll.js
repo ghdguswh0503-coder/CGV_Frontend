@@ -23,7 +23,7 @@ function TheatersAll() {
 
   // 극장 데이터 가져오기
   useEffect(() => {
-    axios.get('http://localhost:9070/theater')
+    axios.get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/theater')
       .then(res => setTheaters(res.data.theaters))
       .catch(err => console.log(err))
   }, [])

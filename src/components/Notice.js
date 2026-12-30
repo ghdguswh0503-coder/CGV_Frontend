@@ -30,7 +30,7 @@ function Notice() {
   // 공지사항 데이터 불러오기
   const loadData = () => {
     axios
-      .get('http://localhost:9070/notice')
+      .get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/notice')
       .then((res) => {
         setData(res.data);
       })

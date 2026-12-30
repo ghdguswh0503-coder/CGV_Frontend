@@ -8,12 +8,11 @@ import axios from 'axios';
 
 
 function Movies() {
-  
 
     const [movie, setMovie] = useState([])
 
     const loadData = ()=>{
-      axios.get('http://localhost:9070/movie')
+      axios.get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie')
       .then((res)=>{
         setMovie(res.data)
       })
@@ -27,7 +26,10 @@ function Movies() {
     const newMovies = movie.slice(0, itemPerPage)
   return (
     <div className='Movies'>
-      <ul className='MoviesTab'>
+      <ul className='MoviesTab' style={{
+        position:'relative',
+        left:'10px'
+      }}>
         <li id='on'><Link to=''>전체영화</Link></li>
         <li><Link to=''>ICECON</Link></li>
         <li><Link to=''>CGV ONLY</Link></li>

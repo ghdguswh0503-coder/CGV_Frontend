@@ -26,12 +26,12 @@ function Join() {
   }
   const handleSubmit= async (e)=>{
     e.preventDefault()
-    if(!user.password===user.passwordCheck){
+    if(user.password!==user.passwordCheck){
       setError('비밀번호가 일치하지 않습니다')
       return
     }
     try{
-      await axios.post('http://localhost:9070/register', {
+      await axios.post('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/register', {
         user_id:user.user_id,
         username:user.username,
         email:user.email,

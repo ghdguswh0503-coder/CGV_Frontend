@@ -35,7 +35,7 @@ function MovieList() {
   // 영화 목록 불러오기
   const loadData = () => {
     axios
-      .get('http://localhost:9070/movie')
+      .get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/movie')
       .then((res) => {
         setData(res.data);
       })

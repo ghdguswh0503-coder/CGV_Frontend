@@ -11,8 +11,7 @@ function TheaterManage() {
 
   const loadData=()=>{
     axios
-    .get('http://localhost:9070/theater')
-    
+    .get('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/theater')
     .then(res=>{setTData(res.data.theaters)})
     .catch(err=>console.log(err))
   }
@@ -33,7 +32,7 @@ function TheaterManage() {
   }
   const delData=(id)=>{
     if(window.confirm('정말로 삭제하시겠습니까?')){
-      axios.delete(`http://localhost:9070/theater/${id}`)
+      axios.delete(`https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/theater/${id}`)
       .then(()=>{
         alert('삭제가 성공적으로 되었습니다.')
         loadData()

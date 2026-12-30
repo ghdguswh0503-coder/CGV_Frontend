@@ -28,7 +28,7 @@ function AdminLogin() {
   e.preventDefault();
   setError('');
   try{
-    const res = await axios.post('http://localhost:9070/adminlogin', form);
+    const res = await axios.post('https://port-0-cgvbackend-my8b1yyg6776612b.sel3.cloudtype.app/adminlogin', form);
 
     localStorage.setItem('token', res.data.token);
     localStorage.setItem('name', res.data.name);

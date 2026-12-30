@@ -4,6 +4,8 @@ import './style/Reset.css';
 import './style/common.css';
 
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
+import { SearchProvider } from './context/SearchContext';
+import SearchResult from './components/search/SearchResult';
 
 // 사용자 레이아웃
 import Header from './layout/Header';
@@ -40,6 +42,7 @@ import NoticeManage from './components/admin/NoticeManage';
 import NoticeForm from './components/admin/NoticeForm';
 import NoticeDetail from './components/NoticeDetail';
 import NotFound from './components/NotFound';
+import Movieinfo from './components/movies/Movieinfo.js';
 
 // 404페이지
 
@@ -73,7 +76,8 @@ function App() {
   return (
     <>
       {/* 이미지 경로 추가를 위한 basename 경로 */}
-      <BrowserRouter basename="/cgvbuild">
+      <SearchProvider>
+      <BrowserRouter basename={process.env.PUBLIC_URL}>
         <Routes>
 
           {/* 사용자 페이지 */}
@@ -86,7 +90,8 @@ function App() {
             <Route path='/tickets' element={<Tickets />} />
             <Route path='/ticketinfo' element={<TicketInfo />} />
             <Route path='/movies' element={<Movies />} />
-            {/* 극장: 탭(Theaters) 안의 Outlet 에 하위 페이지가 나옵니다 */}
+            <Route path="/movie/:no" element={<Movieinfo />} />
+            <Route path='/search' element={<SearchResult />} />
             <Route path='/theaters' element={<Theaters />}>
               <Route index element={<TheatersAll />} />
               <Route path='all' element={<TheatersAll />} />
@@ -119,6 +124,7 @@ function App() {
 
         </Routes>
       </BrowserRouter>
+      </SearchProvider>
     </>
   );
 }
