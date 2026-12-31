@@ -158,6 +158,7 @@
   height: 50%;
 }
 .helpWrap .helpInner > ul > li {
+  cursor: pointer;
   position: relative;
   height: 100px;
   text-align: center;
